@@ -34,7 +34,7 @@ function name(value: string | undefined): string {
 function readConfig(): Config {
   const c = JSON.parse(readFileSync(safePath('.agentctl.json'), 'utf8')) as Config;
   if (c.schema !== 1 || !Array.isArray(c.profiles) || !Array.isArray(c.skills)) fail('Invalid config');
-  for (const p of c.profiles) { name(p.name); if (typeof p.path !== 'string') fail('Invalid profile path'); safePath(p.path); }
+  for (const p of c.profiles) { name(p.name); if (typeof p.path !== 'string' || /[\r\n]/.test(p.path)) fail('Invalid profile path'); safePath(p.path); }
   for (const s of c.skills) name(s);
   return c;
 }
@@ -45,6 +45,7 @@ function requireFramework(): void {
 }
 function catalog(kind: 'profiles' | 'skills', n: string): void {
   const path = kind === 'profiles' ? join(framework, kind, n + '.md') : join(framework, kind, n, 'SKILL.md');
+  safePath(relative(root, path));
   if (!existsSync(path)) fail('Unknown ' + kind + ': ' + n);
 }
 function createOnly(path: string, content: string): void {
@@ -87,7 +88,10 @@ function main(args: string[]): void {
     safePath('.ai-engineering');
     if (!existsSync(framework)) git(['submodule','add',repository,'.ai-engineering']);
     requireFramework();
-    if (action === '--ref') { git(['fetch','origin'],framework); git(['checkout','--detach',value],framework); }
+    if (action === '--ref') {
+      if (git(['status','--porcelain'],framework)) fail('Framework has local changes');
+      git(['fetch','origin'],framework); git(['checkout','--detach',value],framework);
+    }
     if (!existsSync(configPath)) save({schema:1,profiles:[],skills:[]});
     generate(readConfig());
     console.log('Review and commit the submodule revision and generated files.');
@@ -99,6 +103,7 @@ function main(args: string[]): void {
     const n = name(value); catalog('profiles',n);
     if (rest.length && (rest.length !== 2 || rest[0] !== '--path')) fail('Expected --path DIR');
     const path = rest[1] ?? '.'; safePath(path);
+    if (/[\r\n]/.test(path)) fail('Invalid application path');
     if (!existsSync(safePath(path))) fail('Application path does not exist');
     if (!c.profiles.some(p=>p.name===n && p.path===path)) c.profiles.push({name:n,path});
     save(c); generate(c);
