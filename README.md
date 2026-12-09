@@ -10,3 +10,7 @@ English is the single source of truth for engineering instructions. Agents commu
 
 ## Architecture and profiles
 Choose reusable [architectures](architectures/) and [profiles](profiles/). Record project choices using [ARCHITECTURE.md](templates/ARCHITECTURE.md). Clean Architecture with SOLID and Feature-Based Architecture are optional references.
+
+
+## Agent CLI (preview)
+See [installation and commands](cli/README.md). The CLI is not published to npm and native agent registration is not implemented.
