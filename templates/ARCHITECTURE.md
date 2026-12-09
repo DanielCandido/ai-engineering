@@ -24,3 +24,11 @@
 ## Testing and architecture enforcement
 
 ## Approved deviations and ADRs
+
+## Enforcement
+- Allowed dependency directions:
+- Public module boundaries:
+- Architecture checks and commands:
+- Data ownership and transaction boundaries:
+- Deployment and rollback constraints:
+- ADR references and approved exceptions:
