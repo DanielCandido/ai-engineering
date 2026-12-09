@@ -10,6 +10,8 @@ test('help works',()=>assert.equal(spawnSync(process.execPath,[cli,'--help']).st
 test('profile selection preserves project instructions and validates',()=>{
  const cwd=mkdtempSync(join(tmpdir(),'agentctl-'));
  try {
+  const init = spawnSync('git',['init'],{cwd,encoding:'utf8'});
+  assert.equal(init.status,0,init.stderr);
   mkdirSync(join(cwd,'.ai-engineering','profiles'),{recursive:true});
   writeFileSync(join(cwd,'.ai-engineering','AGENTS.md'),'framework');
   writeFileSync(join(cwd,'.ai-engineering','profiles','test-profile.md'),'profile');
@@ -19,7 +21,7 @@ test('profile selection preserves project instructions and validates',()=>{
   assert.equal(run('profile','add','test-profile').status,0);
   assert.equal(readFileSync(join(cwd,'AGENTS.md'),'utf8'),'Existing rules. Read AGENTCTL.md.');
   assert.notEqual(run('validate').status,0); // fixture has no registered Git submodule
-  assert.match(run('validate').stderr,/gitlink|Git repository/);
+  assert.match(run('validate').stderr,/Missing gitlink in index/);
   assert.equal(run('architecture','generate').status,0);
   assert.match(readFileSync(join(cwd,'ARCHITECTURE.md'),'utf8'),/To be defined/);
   assert.equal(run('architecture','set','monolith').status,0);
