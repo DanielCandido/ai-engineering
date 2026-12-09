@@ -10,3 +10,7 @@ As instruções técnicas são mantidas exclusivamente em inglês. Os agentes se
 
 ## Arquiteturas e perfis
 Escolha [arquiteturas](architectures/) e [perfis](profiles/) reutilizáveis. Registre as decisões no [modelo ARCHITECTURE.md](templates/ARCHITECTURE.md). Clean Architecture com SOLID e Feature-Based Architecture são referências opcionais.
+
+
+## Agent CLI (prévia)
+Consulte [instalação e comandos](cli/README.md). A CLI não foi publicada no npm e não registra agentes nativamente.
