@@ -15,3 +15,6 @@ From a project Git root:
 
 Existing AGENTS.md and CLAUDE.md are preserved. Add a reference to AGENTCTL.md manually when needed. AGENTCTL.md is generated; do not edit it manually. Commit .agentctl.json, AGENTCTL.md, .gitmodules and the submodule pointer. Application paths must exist. Setup produces instruction files and points to manual guides; it does not register native agents or install plugins. Git operations may require network access. Review changes before committing. Tests cover local configuration only; real tool integration and cross-platform behavior require further verification.
 
+
+## Visual setup generator
+Open [Project Setup Generator](../tools/project-setup-generator/index.html) locally after cloning. See [usage](../tools/project-setup-generator/README.md).
