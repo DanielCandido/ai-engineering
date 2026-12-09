@@ -8,3 +8,26 @@ Inspect status; create task-specific branch/worktree; never overwrite unrelated 
 
 ## Verification
 Check the resulting diff against these rules; report exceptions and evidence.
+
+## Execution procedure
+Inspect status, preserve unrelated edits, use focused branches and commits, isolate worktrees and coordinate integration.
+
+1. Inspect the relevant project context and constraints.
+2. Apply the guidance to the smallest coherent scope.
+3. Verify behavior and record exceptions.
+
+## Examples
+Avoid:
+```text
+git reset --hard
+```
+Prefer:
+```text
+git status --short; git diff --stat
+```
+Illustrative excerpts; adapt to actual types and tools.
+
+## Review checklist
+- [ ] Check scope, conflicts and explicit approval for destructive operations or merges.
+- [ ] Preserve existing contracts and unrelated behavior.
+- [ ] Record actual validation outcomes and unresolved risks.
