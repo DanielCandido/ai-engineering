@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync, writeFileSync, mkdirSync, realpathSync, lstatSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, realpathSync, lstatSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join, relative, isAbsolute } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -8,7 +8,7 @@ const framework = join(root, '.ai-engineering');
 const configPath = join(root, '.agentctl.json');
 const repository = 'https://github.com/DanielCandido/ai-engineering.git';
 type Selection = { name: string; path: string };
-type Config = { schema: 1; profiles: Selection[]; skills: string[] };
+type Config = { schema: 1; profiles: Selection[]; skills: string[]; systemArchitecture?: string };
 function fail(message: string): never { throw new Error(message); }
 function git(args: string[], cwd = root): string {
   const result = spawnSync('git', args, { cwd, encoding: 'utf8', shell: false });
@@ -36,6 +36,7 @@ function readConfig(): Config {
   if (c.schema !== 1 || !Array.isArray(c.profiles) || !Array.isArray(c.skills)) fail('Invalid config');
   for (const p of c.profiles) { name(p.name); if (typeof p.path !== 'string' || /[\r\n]/.test(p.path)) fail('Invalid profile path'); safePath(p.path); }
   for (const s of c.skills) name(s);
+  if (c.systemArchitecture !== undefined && !['monolith','microservices','event-driven'].includes(c.systemArchitecture)) fail('Invalid system architecture');
   return c;
 }
 function save(c: Config): void { writeFileSync(safePath('.agentctl.json'), JSON.stringify(c, null, 2) + '\n'); }
@@ -68,18 +69,51 @@ function generate(c: Config): void {
   createOnly('AGENTS.md', '# Project instructions\n\nRead AGENTCTL.md and ARCHITECTURE.md when present.\n');
   console.log('Updated AGENTCTL.md; ensure existing AGENTS.md references it.');
 }
-function validate(c: Config): void {
-  requireFramework();
-  for (const p of c.profiles) { catalog('profiles',p.name); if (!existsSync(safePath(p.path))) fail('Missing application: ' + p.path); }
-  for (const s of c.skills) catalog('skills',s);
-  if (!existsSync(safePath('AGENTCTL.md')) || readFileSync(safePath('AGENTCTL.md'),'utf8') !== render(c)) fail('Generated instructions stale; run agentctl sync');
-  if (!existsSync(safePath('AGENTS.md')) || !readFileSync(safePath('AGENTS.md'),'utf8').includes('AGENTCTL.md')) fail('Add a reference to AGENTCTL.md in project AGENTS.md');
+function gitlink(): string {
+  const entry = git(['ls-files','--stage','--','.ai-engineering']);
+  const match = /^160000 ([a-f0-9]{40}) 0\s+\.ai-engineering$/.exec(entry);
+  if (!match) fail('Missing gitlink in index: register and commit .ai-engineering in the primary repository');
+  return match[1];
+}
+function checks(c: Config): {errors:string[]; warnings:string[]} {
+  const errors:string[] = [], warnings:string[] = [];
+  function check(fn:()=>void) { try { fn(); } catch(e) { errors.push(e instanceof Error?e.message:String(e)); } }
+  check(()=>{ if(realpathSync(git(['rev-parse','--show-toplevel']))!==realpathSync(root)) fail('Run from Git repository root'); });
+  check(()=>{ if(!existsSync(safePath('.gitmodules'))) fail('Missing .gitmodules'); if(git(['config','-f','.gitmodules','--get','submodule..ai-engineering.path'])!=='.ai-engineering') fail('Invalid submodule mapping'); });
+  check(()=>{ const sha=gitlink(); let head=''; try {head=git(['ls-tree','HEAD','.ai-engineering']);} catch {} if(!head.startsWith('160000 commit '+sha+'\t')) warnings.push('Gitlink not committed at current index revision; commit before creating worktrees'); requireFramework(); if(git(['rev-parse','HEAD'],framework)!==sha) fail('Framework revision differs from index; review and stage intentional updates or restore the pinned revision'); });
+  check(requireFramework);
+  for(const p of c.profiles) {check(()=>catalog('profiles',p.name));check(()=>{const dir=safePath(p.path);if(!existsSync(dir)||!statSync(dir).isDirectory()) fail('Missing application: '+p.path+' ('+p.name+'). Check path, committed files and worktree revision; Git does not track empty directories.');});}
+  for(const n of c.skills) check(()=>catalog('skills',n));
+  check(()=>{if(!existsSync(safePath('AGENTCTL.md'))||readFileSync(safePath('AGENTCTL.md'),'utf8')!==render(c)) fail('Generated instructions stale; run agentctl sync');});
+  check(()=>{if(!existsSync(safePath('AGENTS.md'))||!readFileSync(safePath('AGENTS.md'),'utf8').includes('AGENTCTL.md')) fail('Add a reference to AGENTCTL.md in project AGENTS.md');});
+  if(!existsSync(safePath('ARCHITECTURE.md'))) warnings.push('ARCHITECTURE.md absent; run agentctl architecture generate');
+  if(!c.systemArchitecture) warnings.push('System architecture not selected in CLI configuration');
+  return {errors,warnings};
+}
+function validate(c:Config):void {
+  const {errors,warnings}=checks(c);
+  for(const w of warnings) console.log('[WARN] '+w);
+  for(const e of errors) console.error('[ERROR] '+e);
+  if(errors.length) fail(errors.length+' validation error(s)');
   console.log('Configuration validation passed');
+}
+function inspect(c:Config):void {
+  requireFramework();
+  const profiles=c.profiles.map(p=>{
+    catalog('profiles',p.name);
+    const content=readFileSync(join(framework,'profiles',p.name+'.md'),'utf8');
+    const links=Array.from(content.matchAll(/\]\(\.\.\/((?:skills|standards|architectures|agents)\/[^)]+)\)/g),m=>m[1]);
+    return {...p,references:links};
+  });
+  console.log(JSON.stringify({profiles,explicitSkills:c.skills,systemArchitecture:c.systemArchitecture??null,availableAgents:readdirSync(join(framework,'agents')).filter(n=>n.endsWith('.md')),availableWorkflows:readdirSync(join(framework,'workflows')).filter(n=>n.endsWith('.md'))},null,2));
+}
+function architecture(c:Config):void {
+  createOnly('ARCHITECTURE.md','# Project Architecture\n\n## Repository layout\n'+(c.profiles.some(p=>p.name==='fullstack-monorepo')?'Monorepo':'To be defined')+'\n\n## System architecture\n'+(c.systemArchitecture??'To be defined')+'\n\n## Application profiles\n'+c.profiles.map(p=>'- '+p.path+': .ai-engineering/profiles/'+p.name+'.md').join('\n')+'\n\n## Project decisions\nDocument deployment, communication, data ownership and approved deviations. Architectural changes require approval.\n');
 }
 function main(args: string[]): void {
   const [command, action, value, ...rest] = args;
   if (!command || command === '--help' || command === 'help') {
-    console.log('agentctl init [--ref SHA] | profile add NAME [--path DIR] | skill add NAME | setup --target codex|claude-code|orca | validate | sync [--ref SHA] | outdated');
+    console.log('agentctl init [--ref SHA] | profile add NAME [--path DIR] | skill add NAME | setup --target codex|claude-code|orca | validate | sync [--ref SHA] | outdated | bootstrap | inspect | doctor | architecture generate | architecture set monolith|microservices|event-driven');
     return;
   }
   if (command === 'init') {
@@ -97,8 +131,22 @@ function main(args: string[]): void {
     console.log('Review and commit the submodule revision and generated files.');
     return;
   }
+  if(command==='bootstrap') {
+    const sha=gitlink();
+    if(existsSync(join(framework,'AGENTS.md')) && git(['status','--porcelain'],framework)) fail('Framework has local changes');
+    git(['submodule','update','--init','--recursive','--','.ai-engineering']);
+    requireFramework(); if(git(['rev-parse','HEAD'],framework)!==sha) fail('Framework revision mismatch');
+    validate(readConfig()); return;
+  }
+  if(command==='doctor'||command==='validate') { validate(readConfig()); return; }
   requireFramework();
   const c = readConfig();
+  if(command==='inspect') {inspect(c);return;}
+  if(command==='architecture' && action==='generate') {architecture(c);return;}
+  if(command==='architecture' && action==='set') {
+    if(!value||!['monolith','microservices','event-driven'].includes(value)) fail('Invalid system architecture');
+    c.systemArchitecture=value;save(c);generate(c);console.log('Review ARCHITECTURE.md manually if it exists');return;
+  }
   if (command === 'profile' && action === 'add') {
     const n = name(value); catalog('profiles',n);
     if (rest.length && (rest.length !== 2 || rest[0] !== '--path')) fail('Expected --path DIR');
@@ -114,7 +162,7 @@ function main(args: string[]): void {
   } else if (command === 'setup' && action === '--target') {
     if (value === 'claude-code') createOnly('CLAUDE.md','@AGENTS.md\n');
     else if (value !== 'codex' && value !== 'orca') fail('Unsupported target');
-    generate(c);
+    generate(c); architecture(c);
     console.log('Manual integration guide: .ai-engineering/integrations/' + value + '/README.md');
   } else if (command === 'validate') validate(c);
   else if (command === 'sync') {
@@ -123,6 +171,7 @@ function main(args: string[]): void {
       if (git(['status','--porcelain'],framework)) fail('Framework has local changes');
       git(['fetch','origin'],framework); git(['checkout','--detach',value],framework);
     }
+    if(action==='--ref') git(['add','--','.ai-engineering']);
     generate(c); validate(c);
   } else if (command === 'outdated') {
     const local = git(['rev-parse','HEAD'],framework);
