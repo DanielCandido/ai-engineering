@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+- Add TypeScript agentctl preview with submodule initialization, profile/skill selection, instruction generation, validation and explicit revision synchronization.
+- Add local smoke tests and manual integration setup guidance.
+
 ## 0.4.0
 - Expand seven workflows and eight existing templates.
 - Add handoff, QA report, review report and orchestration plan templates.
