@@ -60,7 +60,7 @@ function render(c: Config): string {
   return '# Agentctl managed instructions\n\nRead .ai-engineering/AGENTS.md and the project instructions.\n\n## Profiles\n' +
     c.profiles.map(p => '- Application: ' + p.path + '; read .ai-engineering/profiles/' + p.name + '.md').join('\n') +
     '\n\n## Additional skills\n' + c.skills.map(s => '- .ai-engineering/skills/' + s + '/SKILL.md').join('\n') +
-    '\n\nSelect only relevant instructions. Preserve approval gates.\n';
+    (c.systemArchitecture ? '\n\n## System architecture\n- .ai-engineering/architectures/system/'+c.systemArchitecture+'.md' : '') + '\n\nSelect only relevant instructions. Preserve approval gates.\n';
 }
 function generate(c: Config): void {
   const path = safePath('AGENTCTL.md');
@@ -103,7 +103,7 @@ function inspect(c:Config):void {
     catalog('profiles',p.name);
     const content=readFileSync(join(framework,'profiles',p.name+'.md'),'utf8');
     const links=Array.from(content.matchAll(/\]\(\.\.\/((?:skills|standards|architectures|agents)\/[^)]+)\)/g),m=>m[1]);
-    return {...p,references:links};
+    return {...p,inheritedSkills:links.filter(x=>x.startsWith('skills/')),standards:links.filter(x=>x.startsWith('standards/')),architectures:links.filter(x=>x.startsWith('architectures/')),roles:links.filter(x=>x.startsWith('agents/'))};
   });
   console.log(JSON.stringify({profiles,explicitSkills:c.skills,systemArchitecture:c.systemArchitecture??null,availableAgents:readdirSync(join(framework,'agents')).filter(n=>n.endsWith('.md')),availableWorkflows:readdirSync(join(framework,'workflows')).filter(n=>n.endsWith('.md'))},null,2));
 }
@@ -126,6 +126,7 @@ function main(args: string[]): void {
       if (git(['status','--porcelain'],framework)) fail('Framework has local changes');
       git(['fetch','origin'],framework); git(['checkout','--detach',value],framework);
     }
+    git(['add','--','.ai-engineering']);
     if (!existsSync(configPath)) save({schema:1,profiles:[],skills:[]});
     generate(readConfig());
     console.log('Review and commit the submodule revision and generated files.');
@@ -138,7 +139,7 @@ function main(args: string[]): void {
     requireFramework(); if(git(['rev-parse','HEAD'],framework)!==sha) fail('Framework revision mismatch');
     validate(readConfig()); return;
   }
-  if(command==='doctor'||command==='validate') { validate(readConfig()); return; }
+  if(command==='doctor'||command==='validate') { if(command==='doctor') { console.log('Node '+process.version); console.log(git(['--version'])); console.log('Git directory: '+git(['rev-parse','--git-dir'])); console.log('Common directory: '+git(['rev-parse','--git-common-dir'])); } validate(readConfig()); return; }
   requireFramework();
   const c = readConfig();
   if(command==='inspect') {inspect(c);return;}
