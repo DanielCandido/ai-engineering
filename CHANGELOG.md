@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1
+- Add a standalone browser-based Project Setup Generator with profile, path, target and skill selection, command copying and configuration export.
+
 ## 0.5.0
 - Add TypeScript agentctl preview with submodule initialization, profile/skill selection, instruction generation, validation and explicit revision synchronization.
 - Add local smoke tests and manual integration setup guidance.
