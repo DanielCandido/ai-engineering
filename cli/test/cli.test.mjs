@@ -18,7 +18,13 @@ test('profile selection preserves project instructions and validates',()=>{
   const run=(...args)=>spawnSync(process.execPath,[cli,...args],{cwd,encoding:'utf8'});
   assert.equal(run('profile','add','test-profile').status,0);
   assert.equal(readFileSync(join(cwd,'AGENTS.md'),'utf8'),'Existing rules. Read AGENTCTL.md.');
-  assert.equal(run('validate').status,0);
+  assert.notEqual(run('validate').status,0); // fixture has no registered Git submodule
+  assert.match(run('validate').stderr,/gitlink|Git repository/);
+  assert.equal(run('architecture','generate').status,0);
+  assert.match(readFileSync(join(cwd,'ARCHITECTURE.md'),'utf8'),/To be defined/);
+  assert.equal(run('architecture','set','monolith').status,0);
+  assert.match(readFileSync(join(cwd,'AGENTCTL.md'),'utf8'),/system\/monolith.md/);
+  assert.match(readFileSync(join(cwd,'ARCHITECTURE.md'),'utf8'),/To be defined/);
   assert.notEqual(run('profile','add','../escape').status,0);
  } finally {rmSync(cwd,{recursive:true,force:true});}
 });
