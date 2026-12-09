@@ -14,3 +14,6 @@ Escolha [arquiteturas](architectures/) e [perfis](profiles/) reutilizáveis. Reg
 
 ## Agent CLI (prévia)
 Consulte [instalação e comandos](cli/README.md). A CLI não foi publicada no npm e não registra agentes nativamente.
+
+## Project Setup Generator
+Abra a [ferramenta HTML](tools/project-setup-generator/index.html) localmente após clonar o repositório. Consulte [instruções](tools/project-setup-generator/README.md).
