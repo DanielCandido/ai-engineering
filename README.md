@@ -14,3 +14,6 @@ Choose reusable [architectures](architectures/) and [profiles](profiles/). Recor
 
 ## Agent CLI (preview)
 See [installation and commands](cli/README.md). The CLI is not published to npm and native agent registration is not implemented.
+
+## Project Setup Generator
+Open the standalone [HTML tool](tools/project-setup-generator/index.html) locally after cloning, or see [usage](tools/project-setup-generator/README.md).
