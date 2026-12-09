@@ -1,3 +1,3 @@
-# Arquitetura
+# Architecture
 
-Agents definem papéis; skills definem procedimentos; standards definem convenções; workflows definem etapas. Regras específicas ficam no projeto. Políticas obrigatórias de segurança prevalecem. Fixe uma revisão do repositório e carregue somente o contexto necessário.
+Agents define roles; skills define procedures; standards define conventions; workflows define stages. Project-specific rules remain in the project. Mandatory security policies prevail. Pin a revision and load only necessary context.

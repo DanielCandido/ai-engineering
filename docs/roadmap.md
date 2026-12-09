@@ -1,7 +1,3 @@
 # Roadmap
 
-- 0.1: instruções e templates portáveis.
-- 0.2: adaptadores testados para ferramentas.
-- 0.3: CLI de sincronização com versões fixadas.
-- 0.4: avaliações automatizadas e observabilidade.
-- Futuro: LangGraph, MCP, ACP, Langfuse e Promptfoo conforme necessidade.
+0.1: portable instructions. 0.2: tested adapters. 0.3: version-pinned CLI. 0.4: automated evaluations and observability. Future: LangGraph, MCP, ACP, Langfuse and Promptfoo as needed.

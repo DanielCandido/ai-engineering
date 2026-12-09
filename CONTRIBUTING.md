@@ -1,3 +1,5 @@
-# Contribuição
+# Contributing
 
-Abra uma branch, faça alterações focadas, execute a validação estrutural e avalie regressões de instruções. Documente mudanças no changelog. Não inclua segredos ou dados de clientes. Solicite revisão independente.
+Create a branch, make focused changes, update both language versions, run structural validation and evaluate instruction regressions. Document changes in the changelog. Never include secrets or customer data. Request independent review.
+
+[Português](pt-BR/CONTRIBUTING.md)

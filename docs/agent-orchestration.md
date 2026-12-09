@@ -1,3 +1,3 @@
-# Orquestração
+# Orchestration
 
-Tech Lead → Planner → Backend/Frontend/Mobile → QA → Reviewer → aprovação humana. Use contratos explícitos, worktrees por tarefa, ambientes isolados e handoffs com evidências. MCP integra ferramentas; ACP pode integrar runtimes quando suportado. Não confunda worktree com sandbox.
+Tech Lead → Planner → Backend/Frontend/Mobile → QA → Reviewer → human approval. Use explicit contracts, task-specific worktrees, isolated environments and evidence-based handoffs. MCP integrates tools; ACP may integrate runtimes when supported. Worktrees are not sandboxes.

@@ -1,7 +1,10 @@
 # AI Engineering
 
-Framework portável de engenharia assistida por IA — v0.1.0.
+[Português (Brasil)](pt-BR/README.md) | English
 
-Leia [AGENTS.md](AGENTS.md) e [primeiros passos](docs/getting-started.md). Selecione um agente, carregue skills relevantes e siga os standards e workflows. Regras de negócio ficam no projeto.
+A generic, portable AI-assisted engineering framework for any organization or project. No company-specific rules or mandatory technology stack.
 
-Integrações são guias manuais; scripts validam estrutura. Não versione segredos.
+## Getting started
+Read [AGENTS.md](AGENTS.md), select a role in [agents](agents/), load only applicable [skills](skills/) and [standards](standards/), and follow [workflows](workflows/). See [getting started](docs/getting-started.md).
+
+English is at the root; Brazilian Portuguese is in pt-BR/. Choose one language per session. Scripts and version metadata are shared. Integrations are manual guides, not installed plugins. Never commit secrets.
