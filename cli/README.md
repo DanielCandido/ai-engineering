@@ -18,3 +18,6 @@ Existing AGENTS.md and CLAUDE.md are preserved. Add a reference to AGENTCTL.md m
 
 ## Visual setup generator
 Open [Project Setup Generator](../tools/project-setup-generator/index.html) locally after cloning. See [usage](../tools/project-setup-generator/README.md).
+
+## Worktree preparation (0.5.2)
+Commit the gitlink (mode 160000), .gitmodules, configuration, instructions and actual application files before creating worktrees. Empty directories are not tracked. Run `agentctl bootstrap` in each worktree to initialize the indexed revision and validate without rewriting project instructions. `agentctl doctor` reports Git environment and validation findings; `agentctl inspect` lists explicit skills and profile references. `agentctl architecture set monolith|microservices|event-driven` records a selection; `agentctl architecture generate` creates ARCHITECTURE.md only if absent. Existing architecture documents must be reconciled manually. Sync with an explicit SHA stages the updated gitlink; review before committing.
