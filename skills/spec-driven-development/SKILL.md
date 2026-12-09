@@ -8,3 +8,22 @@ Define problem, scope, non-goals, acceptance criteria and constraints. Produce t
 
 ## Verification
 Check the resulting diff against these rules; report exceptions and evidence.
+
+## Practical guidance
+Define scope, non-goals, constraints, acceptance criteria and edge cases before implementation. Trace tasks and tests to requirements.
+
+## Examples
+Avoid:
+```text
+Build a better dashboard.
+```
+Prefer:
+```text
+Given an authorized user, filtering by date returns only records in the selected interval.
+```
+Illustrative excerpts; adapt to project types and installed versions.
+
+## Review checklist
+- [ ] Verify testability, dependencies and traceability.
+- [ ] Preserve selected architecture and public contracts.
+- [ ] Record actual validation outcomes and exceptions.
