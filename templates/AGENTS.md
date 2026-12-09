@@ -1,4 +1,14 @@
 # Project instructions
+
+## Engineering framework
+- Framework path (e.g. .ai-engineering/):
+- Read the framework AGENTS.md and assigned role.
+
+## Architecture
+- Read ARCHITECTURE.md.
+- Selected profile(s) and architecture references:
+- Follow applicable nested AGENTS.md files.
+
 ## Stack and architecture
 ## Commands (install, lint, test, build)
 ## Directory structure

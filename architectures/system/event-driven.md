@@ -1,0 +1,2 @@
+# Event-Driven Architecture
+Use events for decoupled asynchronous communication when justified. Define versioned schemas, ownership and delivery guarantees. Example: modules/*/events/ and infrastructure/messaging/. Use idempotent consumers, outbox where atomic publication is required, bounded retries and dead-letter handling. Avoid assuming exactly-once delivery or ordering. Test duplicate, delayed and out-of-order events; review observability and recovery.

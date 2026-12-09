@@ -7,3 +7,6 @@ Read the target project's AGENTS.md and relevant nested instructions before edit
 - Communicate with users in their preferred language.
 - Follow project-specific language requirements and localization strategy.
 - Do not translate technical identifiers unnecessarily.
+
+## Architecture selection
+Read the target project's ARCHITECTURE.md when present. Load only explicitly selected architecture references and profiles. Follow existing boundaries; if selection is missing or conflicting, clarify consequential decisions before structural changes. Do not impose a default architecture or migrate without approval.

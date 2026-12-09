@@ -1,0 +1,2 @@
+# Feature-Sliced Design
+Use when explicit UI layering is beneficial. Reference layers: app, pages, widgets, features, entities, shared (omit unused layers). Higher layers may import lower layers; slices expose public APIs and avoid same-layer coupling. Respect framework routing and document exceptions. Keep shared independent of domain. Test slice contracts, UI behavior and critical journeys; review import direction and avoid unnecessary layers.

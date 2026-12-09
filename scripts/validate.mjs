@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
-const required = ['AGENTS.md','README.md','README.pt-BR.md','CONTRIBUTING.md','CHANGELOG.md','VERSION','agents','skills','standards','workflows','templates','integrations','evals','docs'];
+const required = ['AGENTS.md','README.md','README.pt-BR.md','CONTRIBUTING.md','CHANGELOG.md','VERSION','architectures','profiles','templates/ARCHITECTURE.md','agents','skills','standards','workflows','templates','integrations','evals','docs'];
 const errors = required.filter(p => !existsSync(p)).map(p => 'Missing: '+p);
 if (existsSync('skills')) for (const d of readdirSync('skills',{withFileTypes:true}).filter(x=>x.isDirectory())) {
  const p = 'skills/'+d.name+'/SKILL.md';

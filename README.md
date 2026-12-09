@@ -7,3 +7,6 @@ A generic, portable AI-assisted engineering framework for any organization or pr
 Read [AGENTS.md](AGENTS.md), select a role in [agents](agents/), load applicable [skills](skills/) and [standards](standards/), and follow [workflows](workflows/). See [getting started](docs/getting-started.md).
 
 English is the single source of truth for engineering instructions. Agents communicate in the user's preferred language. Integrations are manual guides, not installed plugins. Never commit secrets.
+
+## Architecture and profiles
+Choose reusable [architectures](architectures/) and [profiles](profiles/). Record project choices using [ARCHITECTURE.md](templates/ARCHITECTURE.md). Clean Architecture with SOLID and Feature-Based Architecture are optional references.

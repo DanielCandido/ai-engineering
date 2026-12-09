@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+- Add optional architecture catalog and six stack profiles.
+- Add project architecture template and selection rules.
+- Update agent guidance and structural validation.
+
 ## 0.1.2
 - Consolidate engineering instructions in English as the single source of truth.
 - Retain English and Brazilian Portuguese introductory READMEs.

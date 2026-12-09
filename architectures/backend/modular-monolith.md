@@ -1,0 +1,2 @@
+# Modular Monolith
+Deploy one application with explicit business modules. Each module owns its use cases, data access and public contract; compose at the root. Example: src/modules/{orders,inventory}/ with public APIs and private internals. Modules must not access another module's private repositories or tables directly; coordinate transactions deliberately. Clean Architecture may be applied inside modules. Avoid distributed infrastructure without need. Test module contracts and integrated transactions; review cycles and ownership.

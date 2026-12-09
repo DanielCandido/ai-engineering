@@ -1,0 +1,2 @@
+# Layered Architecture
+Use presentation, service and persistence layers for straightforward applications. Example: src/{controllers,services,repositories,models}/. Controllers depend on services; services depend on persistence contracts; persistence implements storage. Keep validation and business rules explicit, avoid reverse dependencies and fat controllers. Prefer Clean Architecture when domain independence becomes important. Test services, persistence and HTTP contracts; review dependency direction.

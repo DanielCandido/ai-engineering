@@ -1,0 +1,2 @@
+# Hexagonal Architecture
+Organize around a domain/application core, inbound and outbound ports, and adapters. Example: src/{domain,application/ports,adapters/inbound,adapters/outbound,main}/. Adapters depend on ports; core never imports adapters. Compose at main. Avoid transport or database models in core. Test core with fakes and adapters with contract/integration tests. Review port cohesion and dependency direction.

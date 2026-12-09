@@ -1,0 +1,2 @@
+# Microservices
+Use independently deployable services only when justified by ownership, scaling or isolation. Each service owns data and versioned contracts. Example: services/{orders,inventory}/ and contracts/. Avoid shared database writes and distributed transactions by default; design idempotency, timeouts, retries and observability. Test contracts, failure modes and deployment compatibility. Review operational cost and security.

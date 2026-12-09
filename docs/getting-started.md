@@ -1,3 +1,3 @@
 # Getting started
 
-Clone the repository. Read AGENTS.md, choose a role and copy templates/AGENTS.md into the project. Fill in actual commands. Consult integrations/ and run a low-risk task. Run `node scripts/validate.mjs` from the root. No automatic installation is provided.
+Clone the repository or pin it as a submodule at .ai-engineering/. Read AGENTS.md, choose a role, and copy templates/AGENTS.md and templates/ARCHITECTURE.md into the project. Fill in actual commands and select applicable profiles. For example, select profiles/nestjs-clean-architecture.md for a NestJS backend and profiles/nextjs-feature-based.md for a Next.js frontend. Use paths relative to the project root when referencing the framework. Consult integrations/ and run a low-risk task. Run `node scripts/validate.mjs` from the framework root. No automatic installation is provided.

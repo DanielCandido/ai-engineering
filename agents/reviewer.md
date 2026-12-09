@@ -11,3 +11,6 @@ Findings by severity, review verdict and PR summary. Never self-approve or merge
 
 ## Handoff
 Report task ID, branch/worktree, changed files, commands and actual results, remaining risks and next owner.
+
+## Architecture
+Read the project ARCHITECTURE.md and selected profile/reference before planning, implementation or review. Respect dependency boundaries and document deviations; do not introduce a different architecture without approval. Report architecture compliance evidence.
