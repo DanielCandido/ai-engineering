@@ -15,3 +15,9 @@
 ## Business rules
 ## Security and approval gates
 ## Applicable skills and standards
+
+## Task execution
+- Read selected profiles and nested instructions.
+- Declare role, scope, acceptance criteria and workflow.
+- Record actual checks, blockers and handoff.
+- Require explicit approval for merge, deploy and destructive operations.
