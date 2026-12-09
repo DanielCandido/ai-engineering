@@ -1,0 +1,3 @@
+# Project Setup Generator
+
+Open index.html locally in a browser. No build, server or external dependencies are required. Select profiles, application paths, AI tool and skills; copy or save the generated commands. The JSON export matches the CLI configuration schema and does not include the target, which is a setup command argument. Install agentctl separately and execute commands from the project Git root. The page never executes commands or sends configuration to a server. Defaults are editable examples. Native agent registration is not implemented. Clipboard access may require a secure context; manual selection is provided as fallback.
