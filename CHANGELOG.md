@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- Expand seven workflows and eight existing templates.
+- Add handoff, QA report, review report and orchestration plan templates.
+- Define multi-agent dependency, integration and approval gates.
+
 ## 0.3.0
 - Expand all 11 skills and 13 standards with practical guidance, comparative examples and review checks.
 - Expand all 9 agents with execution protocols, deliverables, boundaries and handoff criteria.
