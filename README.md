@@ -1,7 +1,7 @@
 # AI Engineering
 
-Framework portável de engenharia assistida por IA. Versão 0.1.0.
+Framework portável de engenharia assistida por IA — v0.1.0.
 
-Leia AGENTS.md, selecione um agente em agents/ e carregue skills e standards relevantes. Mantenha regras de negócio no projeto. Consulte docs/getting-started.md.
+Leia [AGENTS.md](AGENTS.md) e [primeiros passos](docs/getting-started.md). Selecione um agente, carregue skills relevantes e siga os standards e workflows. Regras de negócio ficam no projeto.
 
-As integrações são guias de adaptação, não plugins instalados. Nunca versione segredos.
+Integrações são guias manuais; scripts validam estrutura. Não versione segredos.
