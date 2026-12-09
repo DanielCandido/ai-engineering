@@ -3,7 +3,7 @@
 Optional profile; activate explicitly in the project AGENTS.md or ARCHITECTURE.md. Resolve paths relative to this profile.
 
 ## Architecture
-- [system/monolith](../architectures/system/monolith.md)
+Repository layout only. Select deployment architecture independently.
 
 ## Role
 - [tech-lead](../agents/tech-lead.md)
@@ -19,6 +19,6 @@ Optional profile; activate explicitly in the project AGENTS.md or ARCHITECTURE.m
 Select per application.
 
 ## Application rules
-Use apps/api, apps/web and optional apps/mobile plus packages/ for genuinely shared contracts. Select each app profile explicitly. A monorepo is a repository layout, not a deployment architecture: use the monolith reference only if deploying a monolith; otherwise select the appropriate system architecture. Coordinate contracts, independent builds and dependency-ordered integration.
+Use apps/api, apps/web and optional apps/mobile plus packages/ for genuinely shared contracts. Select each app profile explicitly. A monorepo is a repository layout, not a deployment architecture: select the appropriate system architecture independently. Coordinate contracts, independent builds and dependency-ordered integration.
 
 Follow the relevant workflow and project-specific decisions. Do not migrate existing architecture without approval.
