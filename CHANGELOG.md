@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- Expand all eight remaining architecture references with selection criteria, layouts, boundaries, examples, antipatterns, testing and review checklists.
+- Preserve existing backend Clean Architecture and frontend Feature-Based references.
+
 ## 0.2.0
 - Add optional architecture catalog and six stack profiles.
 - Add project architecture template and selection rules.
