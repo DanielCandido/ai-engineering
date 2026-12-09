@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- Expand all 11 skills and 13 standards with practical guidance, comparative examples and review checks.
+- Expand all 9 agents with execution protocols, deliverables, boundaries and handoff criteria.
+- Preserve existing instructions and optional architecture profiles.
+
 ## 0.2.1
 - Expand all eight remaining architecture references with selection criteria, layouts, boundaries, examples, antipatterns, testing and review checklists.
 - Preserve existing backend Clean Architecture and frontend Feature-Based references.
