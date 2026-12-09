@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+- Add worktree bootstrap, gitlink validation, diagnostics, profile inspection and architecture selection/generation.
+- Separate repository layout from deployment architecture and update visual generator.
+
 ## 0.5.1
 - Add a standalone browser-based Project Setup Generator with profile, path, target and skill selection, command copying and configuration export.
 
