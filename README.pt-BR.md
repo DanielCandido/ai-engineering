@@ -17,3 +17,6 @@ Consulte [instalação e comandos](cli/README.md). A CLI não foi publicada no n
 
 ## Project Setup Generator
 Abra a [ferramenta HTML](tools/project-setup-generator/index.html) localmente após clonar o repositório. Consulte [instruções](tools/project-setup-generator/README.md).
+
+## Referência de comandos
+Consulte a [documentação completa em HTML](docs/index.html) (baixe e abra localmente). O [site da documentação](https://danielcandido.github.io/ai-engineering/) estará disponível após habilitar o GitHub Pages para `main` / `docs`.
