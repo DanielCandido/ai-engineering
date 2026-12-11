@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agentctl | AI Engineering</title><style>:root{color-scheme:dark;--bg:#101925;--panel:#172435;--line:#344155;--accent:#eab66a;--muted:#b8c5d6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fa;font:16px/1.65 system-ui,sans-serif}aside{position:fixed;width:260px;inset:0 auto 0 0;padding:28px;overflow:auto;border-right:1px solid var(--line);background:#111e2d}a{color:var(--accent)}aside a{display:block;text-decoration:none;padding:7px 0}main{margin-left:260px;max-width:1250px;padding:48px 6vw}h1{font-size:clamp(2rem,5vw,4rem);line-height:1.1;margin:12px 0}h2{margin-top:48px;border-bottom:1px solid var(--line);padding-bottom:12px}h3{margin:0}p{color:var(--muted)}.eyebrow{color:var(--accent);letter-spacing:.15em;font-size:12px;font-weight:700}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}.code{position:relative}pre{background:#0a121d;padding:18px;border-radius:8px;overflow:auto;font-size:14px}button,input{font:inherit;border:1px solid var(--line);border-radius:8px;background:#101925;color:white;padding:9px 14px}button{cursor:pointer;color:var(--accent)}input{width:100%;margin:20px 0}button:hover,a:hover{color:white}header{padding-bottom:20px}.meta{font-size:13px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:760px){aside{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px}aside nav{display:flex;flex-wrap:wrap;gap:12px}main{margin:0;padding:24px}}@media print{aside,button,input{display:none}main{margin:0;padding:0}body,.card,pre{background:white;color:black}p{color:#333}}</style></head><body><aside><div class="eyebrow">AI ENGINEERING</div><h3>Agentctl reference</h3><p>Version 0.5.2</p><nav><a href="#Getting-started">Getting started</a><a href="#Core">Core</a><a href="#Profiles">Profiles</a><a href="#Skills">Skills</a><a href="#Architecture">Architecture</a><a href="#Integration">Integration</a><a href="#Diagnostics">Diagnostics</a><a href="#Worktrees">Worktrees</a><a href="#Maintenance">Maintenance</a></nav><hr><a href="https://github.com/DanielCandido/ai-engineering">GitHub repository</a><a href="https://github.com/DanielCandido/ai-engineering/tree/main/cli">CLI source</a></aside><main><header><div class="eyebrow">DOCUMENTATION / CLI PREVIEW</div><h1>Agentctl<br>Command reference</h1><p>Configure, inspect and maintain versioned engineering instructions across projects and isolated worktrees.</p><p class="meta">Source: cli/src/index.ts · v0.5.2 · All supported command families and catalog examples.</p><input id="search" type="search" aria-label="Search commands" placeholder="Search commands, profiles, skills or errors..."><div id="count" aria-live="polite"></div></header><section id="Getting-started"><h2>Getting started</h2><article class="card"><h3>Install the CLI</h3><p>Requires Node.js 22+, npm and Git. The package is not published to npm. Run subsequent agentctl commands from the target project Git root.</p><div class="code"><pre><code>git clone https://github.com/DanielCandido/ai-engineering.git
+cd ai-engineering/cli
+npm install
+npm run build
+npm test
+npm link</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Example project setup</h3><p>Example for a new project using a POSIX shell. Create real application files or tracked placeholders before committing. Select monolith only if approved. For PowerShell use New-Item -ItemType Directory -Force apps/api,apps/web.</p><div class="code"><pre><code>git init
+mkdir -p apps/api apps/web
+agentctl init
+agentctl profile add fullstack-monorepo
+agentctl profile add nestjs-clean-architecture --path apps/api
+agentctl profile add nextjs-feature-based --path apps/web
+agentctl skill add code-readability
+agentctl skill add security
+agentctl architecture set monolith
+agentctl setup --target orca
+agentctl validate</code></pre><button type="button">Copy commands</button></div></article></section><section id="Core"><h2>Core</h2><article class="card"><h3>Help</h3><p>Print the supported command syntax.</p><div class="code"><pre><code>agentctl
+agentctl help
+agentctl --help</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Initialize</h3><p>Adds .ai-engineering as a Git submodule if absent, stages its gitlink and generates configuration and instructions. Optional ref must be a full lowercase 40-character commit SHA. Replace the placeholder before running. Existing uninitialized submodules require bootstrap.</p><div class="code"><pre><code>agentctl init
+agentctl init --ref FULL_COMMIT_SHA</code></pre><button type="button">Copy commands</button></div></article></section><section id="Profiles"><h2>Profiles</h2><article class="card"><h3>Add profile</h3><p>Adds a catalog profile to an existing project-relative application path. Default path is the repository root. Exact duplicate selections are ignored. Updates configuration and managed instructions.</p><div class="code"><pre><code>agentctl profile add NAME [--path DIR]</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>All profile examples</h3><p>Choose compatible profiles; these are alternatives, not a script to execute in full. Application directories must exist.</p><div class="code"><pre><code>agentctl profile add fullstack-monorepo
+agentctl profile add nestjs-clean-architecture --path apps/api
+agentctl profile add express-clean-architecture --path apps/api
+agentctl profile add nextjs-feature-based --path apps/web
+agentctl profile add react-feature-based --path apps/web
+agentctl profile add react-native-feature-based --path apps/mobile</code></pre><button type="button">Copy commands</button></div></article></section><section id="Skills"><h2>Skills</h2><article class="card"><h3>Add skill</h3><p>Adds an explicit skill, preserving existing selections. Profiles may reference additional skills.</p><div class="code"><pre><code>agentctl skill add NAME</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>All skill examples</h3><p>Select skills relevant to the project. There is no remove command in this version.</p><div class="code"><pre><code>agentctl skill add clean-code
+agentctl skill add clean-architecture
+agentctl skill add solid
+agentctl skill add code-readability
+agentctl skill add code-review
+agentctl skill add testing
+agentctl skill add debugging
+agentctl skill add security
+agentctl skill add git-workflow
+agentctl skill add context-engineering
+agentctl skill add spec-driven-development</code></pre><button type="button">Copy commands</button></div></article></section><section id="Architecture"><h2>Architecture</h2><article class="card"><h3>Generate architecture</h3><p>Creates ARCHITECTURE.md only if absent. Existing documents are preserved.</p><div class="code"><pre><code>agentctl architecture generate</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Select system architecture</h3><p>Choose one approved system architecture. Updates .agentctl.json and AGENTCTL.md, not an existing ARCHITECTURE.md. Reconcile that document manually. Monorepo is a repository layout, not a deployment architecture.</p><div class="code"><pre><code>agentctl architecture set monolith
+agentctl architecture set microservices
+agentctl architecture set event-driven</code></pre><button type="button">Copy commands</button></div></article></section><section id="Integration"><h2>Integration</h2><article class="card"><h3>Setup runtime</h3><p>Choose one target. Generates managed instructions and creates architecture document if absent. Claude Code also creates CLAUDE.md with @AGENTS.md if absent. Prints the manual integration guide. Does not install plugins, register bots or start agents. OpenBot and OpenCode have manual guides only.</p><div class="code"><pre><code>agentctl setup --target codex
+agentctl setup --target claude-code
+agentctl setup --target orca</code></pre><button type="button">Copy commands</button></div></article></section><section id="Diagnostics"><h2>Diagnostics</h2><article class="card"><h3>Validate</h3><p>Checks Git root, submodule mapping and indexed revision, application directories, catalog entries and instruction consistency. Warnings do not fail validation; errors exit 1.</p><div class="code"><pre><code>agentctl validate</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Doctor</h3><p>Prints Node and Git versions, Git directory and common directory, then runs validation.</p><div class="code"><pre><code>agentctl doctor</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Inspect</h3><p>Prints JSON with profiles, direct profile references, explicit skills, system architecture and available agents/workflows. Not a complete transitive context resolver.</p><div class="code"><pre><code>agentctl inspect</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Troubleshooting</h3><p>Missing gitlink: register and commit submodule in primary repository. Missing application: commit actual files; Git does not track empty directories. Stale instructions: sync. Missing ARCHITECTURE.md: generate. Revision mismatch: review intended pin before staging or restoring. Missing AGENTS reference: add AGENTCTL.md manually.</p><div class="code"><pre><code>git ls-files --stage -- .ai-engineering
+git submodule status
+git ls-tree HEAD .ai-engineering
+git status --short</code></pre><button type="button">Copy commands</button></div></article></section><section id="Worktrees"><h2>Worktrees</h2><article class="card"><h3>Bootstrap</h3><p>Initializes the indexed submodule revision recursively and validates. Refuses dirty initialized framework. Does not regenerate project instructions.</p><div class="code"><pre><code>agentctl bootstrap</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Commit and isolate</h3><p>Review staged files and include CLAUDE.md if applicable. Never commit secrets. Use separate ports and databases. Worktrees isolate files, not permissions.</p><div class="code"><pre><code>git add .gitmodules .ai-engineering .agentctl.json AGENTS.md AGENTCTL.md ARCHITECTURE.md apps
+git diff --cached --stat
+git commit -m "chore: configure AI Engineering"
+git worktree add -b lab/backend ../lab-backend HEAD
+cd ../lab-backend
+agentctl bootstrap
+agentctl doctor
+agentctl inspect
+git status --short</code></pre><button type="button">Copy commands</button></div></article></section><section id="Maintenance"><h2>Maintenance</h2><article class="card"><h3>Sync</h3><p>Without ref, regenerates managed instructions and validates without fetching. With ref, checks dirty framework, fetches origin, checks out detached SHA, stages gitlink, regenerates and validates. Review and commit changes; failures may leave partial changes.</p><div class="code"><pre><code>agentctl sync
+agentctl sync --ref FULL_COMMIT_SHA</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Check upstream</h3><p>Compares local framework HEAD with remote main SHA. Outputs local, remote and different. Not semantic version ordering.</p><div class="code"><pre><code>agentctl outdated</code></pre><button type="button">Copy commands</button></div></article><article class="card"><h3>Framework validation</h3><p>Run from the framework repository root, not the consuming project. Checks framework structure and skill metadata. CLI tests: cd cli and npm test. Neither proves native orchestration.</p><div class="code"><pre><code>node scripts/validate.mjs</code></pre><button type="button">Copy commands</button></div></article></section><h2>Managed files and limitations</h2><div class="card"><p><code>.agentctl.json</code> stores schema 1, profiles, skills and optional systemArchitecture. <code>AGENTCTL.md</code> is generated; do not edit it. Existing AGENTS.md, CLAUDE.md and ARCHITECTURE.md are preserved. Commit the gitlink and configuration. There is no native agent registration, profile/skill removal, version flag or transactional rollback in this preview. To remove a selection, review and edit .agentctl.json manually, then sync and validate.</p><pre><code>{
+  "schema": 1,
+  "profiles": [
+    {
+      "name": "fullstack-monorepo",
+      "path": "."
+    },
+    {
+      "name": "nestjs-clean-architecture",
+      "path": "apps/api"
+    },
+    {
+      "name": "nextjs-feature-based",
+      "path": "apps/web"
+    }
+  ],
+  "skills": [
+    "code-readability",
+    "security"
+  ],
+  "systemArchitecture": "monolith"
+}</code></pre></div><footer><p>AI Engineering · Open source project documentation · <a href="https://github.com/DanielCandido/ai-engineering/blob/main/cli/src/index.ts">Implementation source of truth</a></p></footer></main><script>const cards=[...document.querySelectorAll('article')];const search=document.getElementById('search');function filter(){const q=search.value.toLowerCase().trim();let n=0;cards.forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(q);if(!c.hidden)n++});document.querySelectorAll('section').forEach(s=>s.hidden=!s.querySelector('article:not([hidden])'));document.getElementById('count').textContent=n+' reference entries';}search.addEventListener('input',filter);filter();document.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{const code=b.parentElement.querySelector('code');try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied';}catch{const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C or Cmd+C';}}));</script></body></html>
