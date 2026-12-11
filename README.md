@@ -17,3 +17,6 @@ See [installation and commands](cli/README.md). The CLI is not published to npm 
 
 ## Project Setup Generator
 Open the standalone [HTML tool](tools/project-setup-generator/index.html) locally after cloning, or see [usage](tools/project-setup-generator/README.md).
+
+## Command reference
+Browse the [complete HTML command reference](docs/index.html) (download and open locally). The [GitHub Pages documentation](https://danielcandido.github.io/ai-engineering/) is available once Pages is enabled for `main` / `docs`.
